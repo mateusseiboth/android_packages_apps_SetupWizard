@@ -27,7 +27,12 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
         itemAdapter.findItemById(R.id.location_accuracy_item) as SwitchItem
     }
 
+    private val onlineLocation by lazy {
+        itemAdapter.findItemById(R.id.location_online_item) as SwitchItem
+    }
+
     private val googleLocationAccuracy by lazy { GoogleLocationAccuracy(this) }
+    private val microgOnlineLocation by lazy { MicrogOnlineLocation(this) }
 
     private val locationManager by lazy { getSystemService(LocationManager::class.java) }
     private val userManager by lazy { getSystemService(UserManager::class.java) }
@@ -38,6 +43,8 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
 
         locationAgpsAccess.isVisible = userManager.isMainUser
         locationAccuracy.isVisible = googleLocationAccuracy.isAvailable
+        onlineLocation.isVisible =
+            !locationAccuracy.isVisible && microgOnlineLocation.isAvailable
 
         itemAdapter.setOnItemSelectedListener { item ->
             if (item is SwitchItem) {
@@ -65,6 +72,7 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
             )
         }
         saveLocationAccuracy()
+        saveOnlineLocation()
         // Written after the consent: saving it, GmsCore also sets assisted_gps_enabled.
         Settings.Global.putInt(
             contentResolver,
@@ -77,6 +85,11 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
     private fun saveLocationAccuracy() {
         if (!locationAccuracy.isVisible) return
         googleLocationAccuracy.setEnabled(locationAccuracy.isChecked)
+    }
+
+    private fun saveOnlineLocation() {
+        if (!onlineLocation.isVisible) return
+        microgOnlineLocation.setEnabled(onlineLocation.isChecked)
     }
 
     override val layoutResId = R.layout.location_settings

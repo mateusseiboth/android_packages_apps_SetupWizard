@@ -25,4 +25,11 @@
         android:summary="@string/location_accuracy_summary"
         android:title="@string/location_accuracy_title" />
 
+    <SwitchItem
+        android:id="@+id/location_online_item"
+        android:checked="false"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/location_online_summary"
+        android:title="@string/location_online_title" />
+
 </ItemGroup>

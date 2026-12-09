@@ -4,4 +4,7 @@
     <!-- Location page, Google apps edition only: Google Location Accuracy consent -->
     <string name="location_accuracy_title">Improve location accuracy</string>
     <string name="location_accuracy_summary">Google Location Accuracy uses Wi‑Fi, mobile networks and sensors to find this device\'s location, even without GPS. To do this, Google periodically collects location data and uses it without identifying you to improve location accuracy and location-based services.</string>
+    <!-- Location page, microG edition only: microG's online location service -->
+    <string name="location_online_title">Use online location service</string>
+    <string name="location_online_summary">Without GPS, microG estimates this device\'s location by sending the identifiers of nearby Wi‑Fi and mobile networks to an online location service (Positon). You can choose another service later in microG settings.</string>
 </resources>

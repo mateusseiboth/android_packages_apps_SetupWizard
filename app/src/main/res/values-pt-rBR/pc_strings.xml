@@ -3,4 +3,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="location_accuracy_title">Melhorar a precisão do local</string>
     <string name="location_accuracy_summary">A Precisão de Local do Google usa Wi‑Fi, redes móveis e sensores para encontrar o local deste dispositivo, mesmo sem GPS. Para isso, o Google coleta dados de local periodicamente e os usa sem identificar você para melhorar a precisão do local e os serviços baseados em localização.</string>
+    <string name="location_online_title">Usar serviço de localização online</string>
+    <string name="location_online_summary">Sem GPS, o microG estima o local deste dispositivo enviando os identificadores das redes Wi‑Fi e móveis próximas a um serviço de localização online (Positon). Você pode escolher outro serviço depois nas configurações do microG.</string>
 </resources>

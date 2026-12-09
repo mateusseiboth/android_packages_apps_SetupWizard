@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LineageOS for PCs -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Location page, Google apps edition only: Google Location Accuracy consent -->
+    <string name="location_accuracy_title">Improve location accuracy</string>
+    <string name="location_accuracy_summary">Google Location Accuracy uses Wi‑Fi, mobile networks and sensors to find this device\'s location, even without GPS. To do this, Google periodically collects location data and uses it without identifying you to improve location accuracy and location-based services.</string>
+</resources>

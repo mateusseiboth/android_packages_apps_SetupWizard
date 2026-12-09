@@ -18,4 +18,11 @@
         android:summary="@string/location_agps_access_summary"
         android:title="@string/location_agps_access_title" />
 
+    <SwitchItem
+        android:id="@+id/location_accuracy_item"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/location_accuracy_summary"
+        android:title="@string/location_accuracy_title" />
+
 </ItemGroup>

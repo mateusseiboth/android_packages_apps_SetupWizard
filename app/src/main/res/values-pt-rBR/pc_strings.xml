@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LineageOS for PCs -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="location_accuracy_title">Melhorar a precisão do local</string>
+    <string name="location_accuracy_summary">A Precisão de Local do Google usa Wi‑Fi, redes móveis e sensores para encontrar o local deste dispositivo, mesmo sem GPS. Para isso, o Google coleta dados de local periodicamente e os usa sem identificar você para melhorar a precisão do local e os serviços baseados em localização.</string>
+</resources>

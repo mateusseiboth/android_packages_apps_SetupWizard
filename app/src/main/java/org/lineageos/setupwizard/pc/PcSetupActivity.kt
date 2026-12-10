@@ -51,7 +51,6 @@ class PcSetupActivity : ComponentActivity() {
             PcSetupTheme {
                 PcSetupApp(viewModel, this@PcSetupActivity)
                 LaunchedEffect(viewModel.isFinished) { if (viewModel.isFinished) handOver() }
-                LaunchedEffect(viewModel.isBackRequested) { if (viewModel.isBackRequested) leave() }
             }
         }
     }
@@ -78,12 +77,6 @@ class PcSetupActivity : ComponentActivity() {
     /** Back from the step after this piece: the page it came from is still here. */
     private fun onNextStepResult(resultCode: Int) {
         if (resultCode == RESULT_CANCELED) viewModel.resume()
-    }
-
-    /** Back on the first page of a later piece: the step before it comes back. */
-    private fun leave() {
-        setResult(RESULT_CANCELED)
-        finish()
     }
 
     // The activity handles uiMode in the manifest, so a switch of light and dark does not recreate

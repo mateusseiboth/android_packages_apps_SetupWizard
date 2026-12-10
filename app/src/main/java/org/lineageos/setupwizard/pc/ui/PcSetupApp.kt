@@ -223,7 +223,7 @@ private fun Footer(viewModel: PcSetupViewModel) {
 
 @Composable
 private fun BackButton(viewModel: PcSetupViewModel) {
-    if (viewModel.stepNumber == 1) return Spacer(Modifier.width(1.dp))
+    if (viewModel.index == 0) return Spacer(Modifier.width(1.dp))
     TextButton(onClick = viewModel::back) {
         Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, Modifier.padding(end = 8.dp))
         Text(stringResource(R.string.pc_setup_back))

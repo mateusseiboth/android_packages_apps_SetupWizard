@@ -24,6 +24,18 @@ android_app {
 
     static_libs: [
         "androidx.activity_activity",
+        // The PC setup (pc/): Jetpack Compose, the libraries PcInstaller uses.
+        "androidx.activity_activity-compose",
+        "androidx.lifecycle_lifecycle-viewmodel",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.animation_animation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "kotlinx_coroutines_android",
         "androidx.leanback_leanback",
         "SettingsLib",
         "setupcompat",

@@ -299,26 +299,14 @@
     <WizardAction
         id="recovery_update"
         wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.LINEAGE_RECOVERY_UPDATE;end">
-        <result wizard:action="lineage_settings" />
+        <result wizard:action="pc_setup_gms" />
     </WizardAction>
+    <!-- LineageOS for PCs: the PC setup's pages after Google's welcome, network and account pages.
+         Its Ready page sets the device up (completeProvisioning, what finish used to do) and the
+         script goes on to Google's exit. -->
     <WizardAction
-        id="lineage_settings"
-        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.LINEAGE_SETTINGS;end">
-        <result wizard:action="theme_settings" />
-    </WizardAction>
-    <WizardAction
-        id="theme_settings"
-        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.THEME_SETTINGS;end">
-        <result wizard:action="navigation_settings" />
-    </WizardAction>
-    <WizardAction
-        id="navigation_settings"
-        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.NAVIGATION_SETTINGS;end">
-        <result wizard:action="finish" />
-    </WizardAction>
-    <WizardAction
-        id="finish"
-        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.LINEAGE_SETUP_COMPLETE;end">
+        id="pc_setup_gms"
+        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.PC_SETUP;S.pc_phase=gms;end">
         <result wizard:action="exit" />
     </WizardAction>
     <WizardAction

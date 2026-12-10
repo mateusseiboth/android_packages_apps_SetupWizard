@@ -14,6 +14,7 @@ import android.os.Looper
 import android.os.SystemProperties
 import android.provider.Settings
 import android.util.Log
+import org.lineageos.setupwizard.pc.LiveSession
 import org.lineageos.setupwizard.util.SetupWizardUtils
 
 val LOGV: Boolean = Log.isLoggable(SetupWizardApp.TAG, Log.VERBOSE)
@@ -55,6 +56,8 @@ class SetupWizardApp : Application() {
         if (LOGV) {
             Log.v(TAG, "onCreate()")
         }
+        // The live session never shows the setup, and a set up device has nothing to turn off.
+        if (LiveSession.skipSetup(this) || SetupWizardUtils.isSetupComplete(this)) return
         statusBarManager = SetupWizardUtils.disableStatusBar(this)
         handler.postDelayed(radioTimeoutRunnable, RADIO_READY_TIMEOUT.toLong())
         if (SetupWizardUtils.hasGMS(this)) {

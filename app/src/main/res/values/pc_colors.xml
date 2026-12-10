@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- LineageOS for PCs: the dynamic colors the Taskbar page's preview drawables use. -->
+<resources>
+    <color name="pc_setup_secondary_container">@*android:color/system_secondary_container_light</color>
+    <color name="pc_setup_surface">@*android:color/system_surface_light</color>
+    <color name="pc_setup_surface_container_high">@*android:color/system_surface_container_high_light</color>
+    <color name="pc_setup_outline_variant">@*android:color/system_outline_variant_light</color>
+    <color name="pc_setup_surface_container">@*android:color/system_surface_container_light</color>
+    <color name="pc_setup_on_surface">@*android:color/system_on_surface_light</color>
+    <color name="pc_setup_primary_container">@*android:color/system_primary_container_light</color>
+    <color name="pc_setup_on_surface_variant">@*android:color/system_on_surface_variant_light</color>
+    <color name="pc_setup_primary">@*android:color/system_primary_light</color>
+    <color name="pc_setup_on_primary_container">@*android:color/system_on_primary_container_light</color>
+</resources>

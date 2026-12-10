@@ -29,7 +29,7 @@ class SetupWizardActivity : AppCompatActivity() {
         SetupWizardUtils.enableGesturalNavigation(this)
         val scriptUri =
             when {
-                SetupWizardUtils.isOwner(this) -> R.string.lineage_wizard_script_uri
+                SetupWizardUtils.isOwner(this) -> ownerScriptUri()
                 SetupWizardUtils.isManagedProfile(this) ->
                     R.string.lineage_wizard_script_managed_profile_uri
                 else -> R.string.lineage_wizard_script_user_uri
@@ -44,6 +44,14 @@ class SetupWizardActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
+
+    // The PC's first-run setup (raw/pc_wizard_script.xml); a TV keeps the classic script.
+    private fun ownerScriptUri(): Int =
+        if (SetupWizardUtils.hasLeanback(this)) {
+            R.string.lineage_wizard_script_uri
+        } else {
+            R.string.pc_wizard_script_uri
+        }
 
     companion object {
         private const val TAG = "SetupWizardActivity"

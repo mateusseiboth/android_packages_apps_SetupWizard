@@ -109,6 +109,11 @@ object SetupWizardUtils {
     private fun isDeviceProvisioned(context: Context): Boolean =
         Settings.Global.getInt(context.contentResolver, Settings.Global.DEVICE_PROVISIONED, 0) != 0
 
+    /** The device and this user are set up: the setup has nothing left to hide or turn off. */
+    fun isSetupComplete(context: Context): Boolean =
+        isDeviceProvisioned(context) &&
+            Settings.Secure.getInt(context.contentResolver, Settings.Secure.USER_SETUP_COMPLETE, 0) != 0
+
     fun isManagedProfile(context: Context): Boolean =
         context.getSystemService(UserManager::class.java).isManagedProfile()
 
@@ -209,8 +214,21 @@ object SetupWizardUtils {
     }
 
     fun finishSetupWizard(context: BaseSetupWizardActivity) {
+        completeProvisioning(context)
+        context.finishAffinity()
+        context.nextAction(RESULT_SKIP)
+        Log.i(TAG, "Setup complete!")
+    }
+
+    /**
+     * Marks the device and the current user as set up and hands the screen back to the launcher.
+     * The one place that sets the provisioning flags: the classic Finish page, the PC setup's
+     * Ready page and the live session's skip all end here. [keepPresetColors] keeps a color the
+     * person picked in the wizard instead of going back to the wallpaper's colors.
+     */
+    fun completeProvisioning(context: Context, keepPresetColors: Boolean = false) {
         if (LOGV) {
-            Log.v(TAG, "finishSetupWizard")
+            Log.v(TAG, "completeProvisioning")
         }
         val contentResolver = context.contentResolver
         Settings.Global.putInt(contentResolver, Settings.Global.DEVICE_PROVISIONED, 1)
@@ -219,11 +237,13 @@ object SetupWizardUtils {
         if (userSetupComplete != 0 && !isManagedProfile(context)) {
             Log.e(
                 TAG,
-                "finishSetupWizard, but userSetupComplete=$userSetupComplete! " +
+                "completeProvisioning, but userSetupComplete=$userSetupComplete! " +
                     "This should not happen!",
             )
         }
-        restoreWallpaperColorSource(contentResolver)
+        if (!keepPresetColors) {
+            restoreWallpaperColorSource(contentResolver)
+        }
         Settings.Secure.putInt(contentResolver, Settings.Secure.USER_SETUP_COMPLETE, 1)
         if (hasLeanback(context)) {
             Settings.Secure.putInt(contentResolver, Settings.Secure.TV_USER_SETUP_COMPLETE, 1)
@@ -236,9 +256,6 @@ object SetupWizardUtils {
         WallpaperManager.getInstance(context).forgetLoadedWallpaper()
         disableHome(context)
         enableStatusBar()
-        context.finishAffinity()
-        context.nextAction(RESULT_SKIP)
-        Log.i(TAG, "Setup complete!")
     }
 
     fun isBluetoothDisabled(): Boolean =

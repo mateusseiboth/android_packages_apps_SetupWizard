@@ -46,10 +46,6 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     var isFinished by mutableStateOf(false)
         private set
 
-    /** Back on the first page of a piece that does not start the setup: the activity goes back. */
-    var isBackRequested by mutableStateOf(false)
-        private set
-
     /** The pages that start from what the live session had. */
     var keptPages: Set<PcPage> = emptySet()
         private set
@@ -157,13 +153,14 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     /** Back from the step after this piece: the last page is shown again. */
     fun resume() {
         isFinished = false
-        isBackRequested = false
         direction = -1
         index = phase.pages.lastIndex
     }
 
+    // The wizard manager starts each piece clearing the ones before it, so the first page of a piece
+    // has nowhere to go back to.
     fun back() {
-        if (index == 0) isBackRequested = true else move(-1)
+        if (index > 0) move(-1)
     }
 
     private fun move(step: Int) {

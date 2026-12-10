@@ -22,6 +22,8 @@ object LanguageBackend {
             val regions = levelOf(context, language)
             if (regions.size > 1) regions else listOf(language)
         }.map { LanguageRow(it.locale.toLanguageTag(), it.fullNameNative) }
+            // LocaleStore can list a locale on two levels (en-US as English and as a region of it).
+            .distinctBy { it.tag }
 
     private fun levelOf(
         context: Context,

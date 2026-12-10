@@ -63,7 +63,8 @@ fun <T> SearchList(
     var query by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
     val listState = rememberLazyListState()
-    val shown = remember(items, query) { items.filter { matches(spec, it, query) } }
+    // LazyColumn throws on a repeated key: a list with the same item twice crashed the wizard at every start.
+    val shown = remember(items, query) { items.distinctBy(spec.key).filter { matches(spec, it, query) } }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     LaunchedEffect(items) {
         val selected = items.indexOfFirst(spec.isSelected)

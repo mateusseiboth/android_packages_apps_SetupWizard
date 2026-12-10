@@ -37,14 +37,17 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Dock
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.RocketLaunch
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -82,6 +85,8 @@ private val HEROES: Map<PcPage, Hero> =
         PcPage.NETWORK to Hero(Icons.Outlined.Wifi, R.string.pc_network_title, R.string.pc_network_subtitle),
         PcPage.TIME to Hero(Icons.Outlined.Schedule, R.string.pc_time_title, R.string.pc_time_subtitle),
         PcPage.NAME to Hero(Icons.Outlined.Person, R.string.pc_name_title, R.string.pc_name_subtitle),
+        PcPage.RESTORE to Hero(Icons.Outlined.Restore, R.string.pc_restore_title, R.string.pc_restore_subtitle),
+        PcPage.SCREEN_LOCK to Hero(Icons.Outlined.Lock, R.string.pc_lock_title, R.string.pc_lock_subtitle),
         PcPage.TASKBAR to Hero(Icons.Outlined.Dock, R.string.pc_taskbar_title, R.string.pc_taskbar_subtitle),
         PcPage.APPEARANCE to Hero(Icons.Outlined.Palette, R.string.pc_appearance_title, R.string.pc_appearance_subtitle),
         PcPage.PRIVACY to Hero(Icons.Outlined.PrivacyTip, R.string.pc_privacy_title, R.string.pc_privacy_subtitle),
@@ -101,6 +106,8 @@ private val PAGES: Map<PcPage, PageContent> =
         PcPage.NETWORK to page { _, _ -> NetworkPage() },
         PcPage.TIME to page { vm, _ -> TimePage(vm) },
         PcPage.NAME to page { vm, activity -> NamePage(vm, activity) },
+        PcPage.RESTORE to page { _, activity -> RestorePage(activity) },
+        PcPage.SCREEN_LOCK to page { vm, _ -> LockPage(vm) },
         PcPage.TASKBAR to page { vm, _ -> TaskbarPage(vm) },
         PcPage.APPEARANCE to page { vm, _ -> AppearancePage(vm) },
         PcPage.PRIVACY to page { vm, _ -> PrivacyPage(vm) },
@@ -133,7 +140,7 @@ fun PcSetupApp(viewModel: PcSetupViewModel, activity: Activity) {
                             PageLayout(page, isWide, viewModel, activity)
                         }
                     }
-                    Footer(viewModel)
+                    Footer(viewModel, activity)
                 }
             }
         }
@@ -202,7 +209,7 @@ private fun HeroPanel(
 }
 
 @Composable
-private fun Footer(viewModel: PcSetupViewModel) {
+private fun Footer(viewModel: PcSetupViewModel, activity: Activity) {
     val page = viewModel.page
     val nextFocus = remember { FocusRequester() }
     // Pages with a text field keep the cursor there; on the others Enter goes to the next page.
@@ -214,10 +221,19 @@ private fun Footer(viewModel: PcSetupViewModel) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        AccessibilityButton(activity)
         BackButton(viewModel)
         StepDots(viewModel, Modifier.weight(1f))
         if (page.isSkippable) TextButton(onClick = viewModel::skip) { Text(stringResource(R.string.skip)) }
         NextButton(viewModel, Modifier.focusRequester(nextFocus))
+    }
+}
+
+/** Accessibility settings, on every page: someone who needs them cannot be asked to find a page first. */
+@Composable
+private fun AccessibilityButton(activity: Activity) {
+    IconButton(onClick = { openAccessibilitySettings(activity) }) {
+        Icon(Icons.Outlined.AccessibilityNew, stringResource(R.string.pc_access_open))
     }
 }
 

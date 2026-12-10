@@ -78,4 +78,20 @@
     <string name="pc_ready_name">Nome</string>
     <string name="pc_ready_taskbar">Barra de tarefas</string>
     <string name="pc_ready_hint">Você pode mudar tudo isso depois nas Configurações.</string>
+    <string name="pc_restore_title">Restaurar apps e dados</string>
+    <string name="pc_restore_subtitle">Traga de volta o que você tinha num backup.</string>
+    <string name="pc_restore_unavailable">Nenhum app de backup está instalado.</string>
+    <string name="pc_lock_title">Bloqueio de tela</string>
+    <string name="pc_lock_subtitle">Escolha como desbloquear este PC.</string>
+    <string name="pc_lock_none">Nenhum</string>
+    <string name="pc_lock_pin">PIN</string>
+    <string name="pc_lock_password">Senha</string>
+    <string name="pc_lock_entry_pin">PIN, pelo menos 4 números</string>
+    <string name="pc_lock_entry_password">Senha, pelo menos 4 caracteres</string>
+    <string name="pc_lock_confirm">Digite de novo</string>
+    <string name="pc_lock_problem_short">Muito curto. Use pelo menos 4.</string>
+    <string name="pc_lock_problem_digits">Use só números no PIN.</string>
+    <string name="pc_lock_problem_mismatch">As duas entradas são diferentes.</string>
+    <string name="pc_lock_failed">O bloqueio não foi definido. Tente de novo.</string>
+    <string name="pc_lock_already_set">Este PC já tem bloqueio de tela. Para mudar, use Configurações depois.</string>
 </resources>

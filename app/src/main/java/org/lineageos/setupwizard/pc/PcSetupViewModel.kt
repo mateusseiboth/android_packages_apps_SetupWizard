@@ -16,6 +16,9 @@ import org.lineageos.setupwizard.pc.backend.AccentChoice
 import org.lineageos.setupwizard.pc.backend.AppearanceBackend
 import org.lineageos.setupwizard.pc.backend.KeyboardBackend
 import org.lineageos.setupwizard.pc.backend.LanguageBackend
+import org.lineageos.setupwizard.pc.backend.LockBackend
+import org.lineageos.setupwizard.pc.backend.LockKind
+import org.lineageos.setupwizard.pc.backend.LockProblem
 import org.lineageos.setupwizard.pc.backend.PrivacyBackend
 import org.lineageos.setupwizard.pc.backend.TaskbarBackend
 import org.lineageos.setupwizard.pc.backend.TaskbarLayout
@@ -25,13 +28,14 @@ import org.lineageos.setupwizard.util.SetupWizardUtils
 
 /**
  * The state of the PC setup. Language, keyboard, time, appearance apply as soon as they are
- * picked; the name, the taskbar and the privacy choices apply when the person leaves their page,
- * so the bars do not restart while the setup is open.
+ * picked; the name, the screen lock and the privacy choices apply when the person leaves their page,
+ * and the taskbar when the setup ends, so the bars do not restart while the setup is open.
  */
 class PcSetupViewModel(application: Application) : AndroidViewModel(application) {
 
     private val context: Application = application
     private val privacy = PrivacyBackend(application)
+    private val lock = LockBackend(application)
 
     lateinit var phase: PcPhase
         private set
@@ -84,6 +88,25 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     var taskbar by mutableStateOf(TaskbarLayout.TWO_BARS)
         private set
 
+    // Screen lock
+    var lockKind by mutableStateOf(LockKind.NONE)
+        private set
+    var lockEntry by mutableStateOf("")
+        private set
+    var lockConfirm by mutableStateOf("")
+        private set
+    var lockProblem by mutableStateOf<LockProblem?>(null)
+        private set
+    var isLockFailed by mutableStateOf(false)
+        private set
+
+    /** A lock set before this setup run (in Settings, or by a run of the setup that was stopped). */
+    var isLockSetBefore by mutableStateOf(false)
+        private set
+
+    // The lock this run set, so going back and choosing again replaces it.
+    private var appliedLock: Pair<LockKind, String>? = null
+
     // Appearance
     var nightMode by mutableIntStateOf(0)
         private set
@@ -116,7 +139,8 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
         is24Hour = TimeBackend.is24Hour(context)
         isRtcLocal = TimeBackend.isRtcLocal()
         name = UserBackend.readName(context)
-        taskbar = TaskbarBackend.readLayout(context)
+        taskbar = TaskbarBackend.readPending(context) ?: TaskbarBackend.readLayout(context)
+        isLockSetBefore = lock.isSecure()
         nightMode = AppearanceBackend.readNightMode(context)
         accent = AppearanceBackend.readAccent(context)
         isLocationOn = privacy.isLocationOn()
@@ -144,11 +168,16 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     fun advance() = if (page == PcPage.READY) complete() else next()
 
     private fun next() {
+        if (checks[page]?.invoke() == false) return
         saveLeaving(page)
         move(+1)
     }
 
-    fun skip() = move(+1)
+    /** Skip leaves the page's setting as it was: a taskbar layout picked there is dropped. */
+    fun skip() {
+        if (page == PcPage.TASKBAR) dropTaskbarChoice()
+        move(+1)
+    }
 
     /** Back from the step after this piece: the last page is shown again. */
     fun resume() {
@@ -176,11 +205,13 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     private val savers: Map<PcPage, () -> Unit> =
         mapOf(
             PcPage.NAME to { UserBackend.saveName(context, name) },
-            PcPage.TASKBAR to ::saveTaskbar,
             PcPage.PRIVACY to ::savePrivacy,
         )
 
     private fun saveLeaving(page: PcPage) = savers[page]?.invoke()
+
+    // Pages that may refuse to be left: the screen lock, until what was typed is a lock.
+    private val checks: Map<PcPage, () -> Boolean> = mapOf(PcPage.SCREEN_LOCK to ::applyLock)
 
     // Choices
 
@@ -211,10 +242,54 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
 
     fun chooseTaskbar(layout: TaskbarLayout) {
         taskbar = layout
+        TaskbarBackend.savePending(context, layout)
     }
 
-    private fun saveTaskbar() {
-        TaskbarBackend.saveLayout(context, taskbar)
+    private fun dropTaskbarChoice() {
+        TaskbarBackend.clearPending(context)
+        taskbar = TaskbarBackend.readLayout(context)
+    }
+
+    fun chooseLockKind(kind: LockKind) {
+        lockKind = kind
+        lockEntry = ""
+        lockConfirm = ""
+        clearLockProblem()
+    }
+
+    fun updateLockEntry(text: String) {
+        lockEntry = text
+        clearLockProblem()
+    }
+
+    fun updateLockConfirm(text: String) {
+        lockConfirm = text
+        clearLockProblem()
+    }
+
+    private fun clearLockProblem() {
+        lockProblem = null
+        isLockFailed = false
+    }
+
+    /**
+     * Sets the chosen lock when the page is left. A lock set before this run is left alone (the page
+     * only says so), and choosing the same lock again sets nothing.
+     */
+    private fun applyLock(): Boolean {
+        if (isLockSetBefore) return true
+        val chosen = if (lockKind == LockKind.NONE) null else lockKind to lockEntry
+        if (chosen == appliedLock) return true
+        LockBackend.problemOf(lockKind, lockEntry, lockConfirm)?.let {
+            lockProblem = it
+            return false
+        }
+        if (!lock.save(lockKind, lockEntry, appliedLock)) {
+            isLockFailed = true
+            return false
+        }
+        appliedLock = chosen
+        return true
     }
 
     fun chooseNightMode(mode: Int) {
@@ -234,6 +309,7 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
 
     /** The Ready page: the device and the user are set up, and the setup hands over to the launcher. */
     fun complete() {
+        TaskbarBackend.applyPending(context)
         SetupWizardUtils.completeProvisioning(context, keepPresetColors = accent != null)
         isFinished = true
     }

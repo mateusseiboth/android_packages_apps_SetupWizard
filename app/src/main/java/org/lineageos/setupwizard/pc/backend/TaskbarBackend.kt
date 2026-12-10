@@ -42,6 +42,36 @@ object TaskbarBackend {
         writes.forEach { (key, isOn) -> writeFlag(context, key, isOn) }
     }
 
+    /**
+     * The layout chosen in the setup and not applied yet. It is kept on disk, not only in the page's
+     * state: the setup's process can be stopped between the Taskbar page and the Ready page (a
+     * package change during the screen lock did it), and a new one read the old keys back. The keys
+     * are written once, when the setup ends, so the bars restart only then.
+     */
+    fun savePending(context: Context, layout: TaskbarLayout) {
+        prefs(context).edit().putString(PENDING, layout.name).commit()
+    }
+
+    fun readPending(context: Context): TaskbarLayout? =
+        prefs(context).getString(PENDING, null)?.let { name -> TaskbarLayout.entries.firstOrNull { it.name == name } }
+
+    fun clearPending(context: Context) {
+        prefs(context).edit().remove(PENDING).commit()
+    }
+
+    /** Writes the pending layout, if there is one, and forgets it. */
+    fun applyPending(context: Context) {
+        readPending(context)?.let { saveLayout(context, it) }
+        clearPending(context)
+    }
+
+    // Device protected storage: the setup can run before the person's storage is unlocked.
+    private fun prefs(context: Context) =
+        context.createDeviceProtectedStorageContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private const val PREFS = "pc_setup"
+    private const val PENDING = "taskbar_layout"
+
     private fun readFlag(context: Context, key: String): Boolean =
         Settings.Secure.getInt(context.contentResolver, key, 0) != 0
 

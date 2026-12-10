@@ -9,7 +9,8 @@
 
     pc_setup_pre and pc_setup_post are the two pieces of the PC setup (pc.PcSetupActivity, the
     pc_phase extra says which pages). The LineageOS pages that still matter on a PC sit between
-    them: restore from a backup, device specific pages and the screen lock. SIM, recovery update,
+    them: device specific pages and biometrics. Restore from a backup and the screen lock are pages
+    of the PC setup, in its window. SIM, recovery update,
     navigation and the Location and Features pages are not here: a PC has no SIM, the Privacy page
     of the PC setup has the location and diagnostics choices, and the Taskbar and Appearance pages
     replace the navigation and theme pages. The Ready page ends the setup, so there is no
@@ -21,12 +22,6 @@
     <WizardAction
         id="pc_setup_pre"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.PC_SETUP;S.pc_phase=pre;end">
-        <result wizard:action="restore" />
-    </WizardAction>
-
-    <WizardAction
-        id="restore"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_RESTORE_BACKUP;end">
         <result wizard:action="device_specific" />
     </WizardAction>
 
@@ -39,12 +34,6 @@
     <WizardAction
         id="biometric_settings"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_BIOMETRIC_SETTINGS;end">
-        <result wizard:action="lockscreen_settings" />
-    </WizardAction>
-
-    <WizardAction
-        id="lockscreen_settings"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_LOCKSCREEN_SETTINGS;end">
         <result wizard:action="pc_setup_post" />
     </WizardAction>
 

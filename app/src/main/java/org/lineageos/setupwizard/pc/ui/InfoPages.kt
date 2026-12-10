@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import java.util.Locale
 import java.util.TimeZone
+import org.lineageos.setupwizard.ACTION_RESTORE_FROM_BACKUP
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.pc.PcSetupViewModel
 import org.lineageos.setupwizard.pc.backend.TaskbarLayout
@@ -126,7 +127,7 @@ fun AccessibilityPage(activity: Activity) {
     }
 }
 
-private fun openAccessibilitySettings(activity: Activity) {
+internal fun openAccessibilitySettings(activity: Activity) {
     val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
     intent.resolveActivity(activity.packageManager)?.let { activity.startActivity(intent) }
 }
@@ -147,6 +148,35 @@ private fun KeyCap(label: String) {
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.SemiBold,
         )
+    }
+}
+
+/**
+ * Restore from a backup: the backup app (Seedvault) opens over the setup and comes back to it. The
+ * page says so when no backup app is installed.
+ */
+@Composable
+fun RestorePage(activity: Activity) {
+    val colors = MaterialTheme.colorScheme
+    val restore = remember { Intent(ACTION_RESTORE_FROM_BACKUP) }
+    val hasRestore = remember { restore.resolveActivity(activity.packageManager) != null }
+    PageColumn {
+        Text(
+            stringResource(R.string.intro_restore_subtitle, stringResource(R.string.os_name)),
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.onSurface,
+        )
+        if (hasRestore) {
+            OutlinedButton(onClick = { activity.startActivity(restore) }) {
+                Text(stringResource(R.string.intro_restore_button))
+            }
+        } else {
+            Text(
+                stringResource(R.string.pc_restore_unavailable),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
+        }
     }
 }
 

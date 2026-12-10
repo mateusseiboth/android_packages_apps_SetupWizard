@@ -48,18 +48,24 @@ This fork replaces the phone style setup pages on a PC with one Compose window, 
 style of GNOME's initial setup (keyboard and mouse first, touch too, light and dark, step marks, Back, Skip and
 Next; Alt+Left and Alt+Right work anywhere). The wizard script `raw/pc_wizard_script.xml` runs it in two pieces,
 `pc_setup_pre` and `pc_setup_post` (the `pc_phase` extra of the intent), with the LineageOS pages that still
-matter on a PC between them (restore from a backup, device specific pages, biometrics, screen lock).
+matter on a PC between them (device specific pages, biometrics). Every page has an accessibility button at the
+bottom left that opens Accessibility settings.
 
-Pages: welcome and language, keyboard layout (with a test field), network, time zone and clock (24-hour switch and
+Pages: welcome and language, accessibility (Ctrl+Alt+Z, right after the language so whoever needs it finds it
+first), keyboard layout (with a test field), network, time zone and clock (24-hour switch and
 "Hardware clock in local time" for a dual boot with Windows, the property `persist.sys.pc.rtc_local`), your name
-(the name PcLogin shows, set with `UserManager.setUserName`), taskbar (single bar, two bars, classic with live
-previews; `pc_single_bar` and `pc_classic_bar` as in Settings), appearance (light, dark or automatic, and an accent
-color as the Wallpaper & style preset), privacy (location and diagnostics, the same consents as before),
-accessibility (Ctrl+Alt+Z) and ready. The Taskbar page's previews are the ones of Settings (`pc_bar_preview_*`),
+(the name PcLogin shows, set with `UserManager.setUserName`), restore from a backup (opens Seedvault over the
+setup), screen lock (none, PIN or password typed twice, set with `LockPatternUtils` when the page is left; a lock
+already there is left alone), taskbar (single bar, two bars, classic with live previews; `pc_single_bar` and
+`pc_classic_bar` as in Settings, written only when the setup ends, from a choice kept in device protected
+preferences so a stopped setup process does not lose it), appearance (light, dark or automatic, and an accent
+color as the Wallpaper & style preset), privacy (location and diagnostics, the same consents as before) and
+ready. The Taskbar page's previews are the ones of Settings (`pc_bar_preview_*`),
 copied as `pc_setup_bar_preview_*`.
 
 - **Google apps edition**: Google's setup runs first and is not changed; `raw/wizard_script.xml` hands over to
-  `pc_phase=gms` (keyboard to Ready, without the pages Google already showed). The Ready page calls
+  `pc_phase=gms` (accessibility, keyboard, time, name, taskbar, appearance, privacy and Ready, without the pages
+  Google already showed). The Ready page calls
   `SetupWizardUtils.completeProvisioning`, the code `finishSetupWizard` uses to set `device_provisioned` and
   `user_setup_complete`, and goes on to Google's exit step. The Google sign-in is Google's own: the Name page shows
   the account and opens the add-account flow of Google Play services.

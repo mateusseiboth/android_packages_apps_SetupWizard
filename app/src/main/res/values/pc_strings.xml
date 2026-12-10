@@ -80,4 +80,20 @@
     <string name="pc_ready_name">Name</string>
     <string name="pc_ready_taskbar">Taskbar</string>
     <string name="pc_ready_hint">You can change all of this later in Settings.</string>
+    <string name="pc_restore_title">Restore apps and data</string>
+    <string name="pc_restore_subtitle">Bring back what you had from a backup.</string>
+    <string name="pc_restore_unavailable">No backup app is installed.</string>
+    <string name="pc_lock_title">Screen lock</string>
+    <string name="pc_lock_subtitle">Choose how to unlock this PC.</string>
+    <string name="pc_lock_none">None</string>
+    <string name="pc_lock_pin">PIN</string>
+    <string name="pc_lock_password">Password</string>
+    <string name="pc_lock_entry_pin">PIN, at least 4 digits</string>
+    <string name="pc_lock_entry_password">Password, at least 4 characters</string>
+    <string name="pc_lock_confirm">Type it again</string>
+    <string name="pc_lock_problem_short">Too short. Use at least 4.</string>
+    <string name="pc_lock_problem_digits">Use only numbers in a PIN.</string>
+    <string name="pc_lock_problem_mismatch">The two entries are different.</string>
+    <string name="pc_lock_failed">The lock was not set. Try again.</string>
+    <string name="pc_lock_already_set">This PC already has a screen lock. To change it, go to Settings later.</string>
 </resources>

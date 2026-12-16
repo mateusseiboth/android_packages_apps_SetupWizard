@@ -30,20 +30,24 @@ object PcInstallerContract {
     const val EXTRA_NAME = "name"
     const val EXTRA_ERROR = "error"
 
-    /** The status, in the result extras of the broadcast or the Bundle of the provider call. */
-    const val EXTRA_STATUS = "status"
+    /** The add-on's state in the Bundle of the provider call: active, pending or absent (edition: gapps, microg or none). */
+    const val EXTRA_STATUS = "state"
     const val STATUS_URI = "content://org.lineageos.pcinstaller.addons"
     const val STATUS_METHOD = "status"
 
     /** Statuses that mean the add-on is in, or comes in at the next restart: the page is not shown. */
-    val STATUSES_IN = setOf("installed", "pending")
+    val STATUSES_IN = setOf("active", "pending")
 
     const val ERROR_OFFLINE = "offline"
     const val ERROR_NO_ROOM = "no_room"
 
     const val GOOGLE_APPS = "google-apps"
 
-    val STATUS_SOURCE: AddonStatusSource = BroadcastStatusSource
+    /** PcInstaller answers through its add-on provider (README "Add-ons from other apps"). */
+    val STATUS_SOURCE: AddonStatusSource = ProviderStatusSource
+
+    /** signature|privileged: the setup holds it as a privileged app. */
+    const val PERMISSION_MANAGE_ADDONS = "org.lineageos.pcinstaller.permission.MANAGE_ADDONS"
 }
 
 /** How the setup asks PcInstaller for an add-on's status. [onStatus] runs on the main thread, with null when nobody answers. */

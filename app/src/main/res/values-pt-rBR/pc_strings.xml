@@ -36,6 +36,14 @@
     <string name="pc_network_connect">Conectar</string>
     <string name="pc_network_failed">Não foi possível conectar. Confira a senha e tente de novo.</string>
     <string name="pc_network_skip_hint">Você pode pular e conectar depois nas Configurações.</string>
+    <string name="pc_google_title">Apps do Google</string>
+    <string name="pc_google_subtitle">Para usar a Play Store e os apps do Google, instale o add-on de apps do Google.</string>
+    <string name="pc_google_install">Instalar</string>
+    <string name="pc_google_offline">Você pode instalar depois em Atualizações do sistema &gt; Add-ons.</string>
+    <string name="pc_google_installed">Os apps do Google ficarão prontos depois de reiniciar.</string>
+    <string name="pc_google_error_offline">Conecte-se à internet para instalar, ou instale depois em Atualizações do sistema.</string>
+    <string name="pc_google_error_no_room">Não há espaço livre suficiente. Libere espaço e tente depois em Atualizações do sistema.</string>
+    <string name="pc_google_error_other">Não foi possível instalar. Você pode tentar depois em Atualizações do sistema.</string>
     <string name="pc_time_title">Fuso horário e relógio</string>
     <string name="pc_time_subtitle">Escolha seu fuso horário e o formato da hora.</string>
     <string name="pc_time_search">Buscar fusos horários</string>

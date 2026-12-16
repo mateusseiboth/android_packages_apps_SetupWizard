@@ -14,6 +14,8 @@ import androidx.lifecycle.AndroidViewModel
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.pc.backend.AccentChoice
 import org.lineageos.setupwizard.pc.backend.AppearanceBackend
+import org.lineageos.setupwizard.pc.backend.GoogleAppsBackend
+import org.lineageos.setupwizard.pc.backend.GoogleAppsOutcome
 import org.lineageos.setupwizard.pc.backend.KeyboardBackend
 import org.lineageos.setupwizard.pc.backend.LanguageBackend
 import org.lineageos.setupwizard.pc.backend.LockBackend
@@ -54,6 +56,9 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     var keptPages: Set<PcPage> = emptySet()
         private set
 
+    // Pages of the phase this system does not show: the moves step over them.
+    private var hiddenPages: Set<PcPage> = emptySet()
+
     val page: PcPage
         get() = phase.pages[index]
 
@@ -82,6 +87,10 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     val hasGoogle: Boolean
         get() = SetupWizardUtils.hasGMS(context)
     var googleEmail by mutableStateOf<String?>(null)
+        private set
+
+    // Google apps: what PcInstaller said after the install, kept for Back and a recreated window.
+    var googleAppsOutcome by mutableStateOf<GoogleAppsOutcome?>(null)
         private set
 
     // Taskbar
@@ -135,6 +144,7 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
         isStarted = true
         this.phase = phase
         keptPages = carried?.let(::findKeptPages).orEmpty()
+        findGoogleAppsPage()
         layoutDescriptor = KeyboardBackend.readCurrentDescriptor(context)
         is24Hour = TimeBackend.is24Hour(context)
         isRtcLocal = TimeBackend.isRtcLocal()
@@ -157,6 +167,25 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
             )
             .filterValues { it }
             .keys
+
+    /**
+     * The Google apps page is decided when the setup starts: hidden off the microG edition, with the
+     * add-on in, or without PcInstaller. PcInstaller's answer comes long before the page, and once it
+     * shows it stays, so the person never sees it vanish.
+     */
+    private fun findGoogleAppsPage() {
+        if (PcPage.GOOGLE_APPS !in phase.pages) return
+        if (!GoogleAppsBackend.isOffered(context)) return hidePage(PcPage.GOOGLE_APPS)
+        GoogleAppsBackend.queryStatus(context) { if (page != PcPage.GOOGLE_APPS) hidePage(PcPage.GOOGLE_APPS) }
+    }
+
+    private fun hidePage(hidden: PcPage) {
+        hiddenPages = hiddenPages + hidden
+    }
+
+    fun showGoogleAppsOutcome(outcome: GoogleAppsOutcome?) {
+        googleAppsOutcome = outcome
+    }
 
     fun refreshGoogleAccount() {
         googleEmail = if (hasGoogle) UserBackend.findGoogleAccount(context)?.name else null
@@ -193,14 +222,19 @@ class PcSetupViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun move(step: Int) {
+        val target = findTarget(step)
+        if (target < 0) return
         direction = step
-        val target = index + step
         if (target >= phase.pages.size) {
             isFinished = true
             return
         }
         index = target
     }
+
+    // The next page this system shows, or an index off either end of the phase.
+    private fun findTarget(step: Int): Int =
+        generateSequence(index + step) { it + step }.first { it !in phase.pages.indices || phase.pages[it] !in hiddenPages }
 
     private val savers: Map<PcPage, () -> Unit> =
         mapOf(

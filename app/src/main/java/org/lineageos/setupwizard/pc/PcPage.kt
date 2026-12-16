@@ -11,6 +11,7 @@ enum class PcPage(val isSkippable: Boolean, val hasTextInput: Boolean = false) {
     ACCESSIBILITY(isSkippable = true),
     KEYBOARD(isSkippable = true, hasTextInput = true),
     NETWORK(isSkippable = true, hasTextInput = true),
+    GOOGLE_APPS(isSkippable = true),
     TIME(isSkippable = true, hasTextInput = true),
     NAME(isSkippable = true, hasTextInput = true),
     RESTORE(isSkippable = true),
@@ -30,15 +31,24 @@ private val POST_PAGES = listOf(PcPage.TASKBAR, PcPage.APPEARANCE, PcPage.PRIVAC
  */
 enum class PcPhase(val key: String, val pages: List<PcPage>, val offset: Int, val total: Int) {
     // Accessibility comes right after the language: someone who needs it finds it before anything else.
+    // Google apps follows the network, as its install downloads; it is shown on the microG edition only.
     PRE(
         "pre",
-        listOf(PcPage.WELCOME, PcPage.ACCESSIBILITY, PcPage.KEYBOARD, PcPage.NETWORK, PcPage.TIME, PcPage.NAME),
+        listOf(
+            PcPage.WELCOME,
+            PcPage.ACCESSIBILITY,
+            PcPage.KEYBOARD,
+            PcPage.NETWORK,
+            PcPage.GOOGLE_APPS,
+            PcPage.TIME,
+            PcPage.NAME,
+        ),
         offset = 0,
-        total = 12,
+        total = 13,
     ),
     // Restore and the screen lock are pages of this window, in its card, instead of the LineageOS
     // pages they were.
-    POST("post", listOf(PcPage.RESTORE, PcPage.SCREEN_LOCK) + POST_PAGES, offset = 6, total = 12),
+    POST("post", listOf(PcPage.RESTORE, PcPage.SCREEN_LOCK) + POST_PAGES, offset = 7, total = 13),
     GMS(
         "gms",
         listOf(PcPage.ACCESSIBILITY, PcPage.KEYBOARD, PcPage.TIME, PcPage.NAME) + POST_PAGES,

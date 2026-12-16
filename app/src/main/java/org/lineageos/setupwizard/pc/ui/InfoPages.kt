@@ -8,12 +8,16 @@ package org.lineageos.setupwizard.pc.ui
 import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -21,12 +25,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -34,11 +42,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import java.util.Locale
 import java.util.TimeZone
+import kotlinx.coroutines.delay
 import org.lineageos.setupwizard.ACTION_RESTORE_FROM_BACKUP
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.pc.PcSetupViewModel
+import org.lineageos.setupwizard.pc.backend.GoogleAppsBackend
+import org.lineageos.setupwizard.pc.backend.GoogleAppsOutcome
 import org.lineageos.setupwizard.pc.backend.TaskbarLayout
 import org.lineageos.setupwizard.pc.backend.UserBackend
+import org.lineageos.setupwizard.pc.backend.WifiBackend
 
 /** The name the login screen shows; with Google apps, the Google account too. */
 @Composable
@@ -83,6 +95,51 @@ private fun GoogleAccountCard(viewModel: PcSetupViewModel, activity: Activity) {
             }
         }
     }
+}
+
+private const val ONLINE_REFRESH_MILLIS = 2000L
+
+/**
+ * The Google apps add-on, on the microG edition: Install opens PcInstaller's install screen (size,
+ * download, apply), which comes back here; Skip goes on and nothing asks again. Without internet the
+ * button waits for a connection. The add-on is applied at the next restart.
+ */
+@Composable
+fun GoogleAppsPage(viewModel: PcSetupViewModel) {
+    val context = LocalContext.current
+    var isOnline by remember { mutableStateOf(WifiBackend.isOnline(context)) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            isOnline = WifiBackend.isOnline(context)
+            delay(ONLINE_REFRESH_MILLIS)
+        }
+    }
+    val installer =
+        rememberLauncherForActivityResult(StartActivityForResult()) {
+            viewModel.showGoogleAppsOutcome(GoogleAppsBackend.readOutcome(it.resultCode, it.data))
+        }
+    val outcome = viewModel.googleAppsOutcome
+    PageColumn {
+        if (outcome != GoogleAppsOutcome.INSTALLED) {
+            Button(onClick = { startInstall(installer, viewModel) }, enabled = isOnline) {
+                Text(stringResource(R.string.pc_google_install))
+            }
+        }
+        if (!isOnline && outcome != GoogleAppsOutcome.INSTALLED) PageNote(stringResource(R.string.pc_google_offline))
+        outcome?.let { PageNote(stringResource(it.message)) }
+    }
+}
+
+private fun startInstall(installer: ActivityResultLauncher<Intent>, viewModel: PcSetupViewModel) {
+    viewModel.showGoogleAppsOutcome(null)
+    // PcInstaller removed since the page was decided: the page says so and the setup goes on.
+    runCatching { installer.launch(GoogleAppsBackend.installIntent()) }
+        .onFailure { viewModel.showGoogleAppsOutcome(GoogleAppsOutcome.FAILED) }
+}
+
+@Composable
+private fun PageNote(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** The location and diagnostics choices of the classic setup, on one page. */

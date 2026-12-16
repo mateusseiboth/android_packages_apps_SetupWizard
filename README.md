@@ -69,6 +69,14 @@ copied as `pc_setup_bar_preview_*`.
   `SetupWizardUtils.completeProvisioning`, the code `finishSetupWizard` uses to set `device_provisioned` and
   `user_setup_complete`, and goes on to Google's exit step. The Google sign-in is Google's own: the Name page shows
   the account and opens the add-account flow of Google Play services.
+- **Google apps page** (after the network, microG edition only): offers the `google-apps` add-on. It shows when
+  the first of the edition folders pc-installd reads (`product/etc/pc-addons/google-apps`, `Phonesky`, `GmsCore`) is
+  microG's GmsCore, PcInstaller has the install screen, and PcInstaller does not answer that the add-on is installed
+  or pending. Install opens PcInstaller (`INSTALL_ADDON`, extra `name=google-apps`) for a result: OK says the apps
+  are ready after the restart; a cancel with the `error` extra (`offline`, `no_room`, other) says what to do. Without
+  internet Install waits. Skip goes on and nothing asks again. The names of the contract are in
+  `pc/backend/GoogleAppsBackend.kt` (`PcInstallerContract`); `STATUS_SOURCE` picks the status query (ordered
+  broadcast `ADDON_STATUS` or the provider call `content://org.lineageos.pcinstaller.addons`, method `status`).
 - **Live session** (`pc.live=1` on the kernel command line): the setup never shows. `SetupBootReceiver` (boot) and
   `SetupWizardApp` (process start) call `LiveSession.skipSetup`: provisioning flags, setup screens turned off,
   launcher shown. Language is the build's default, the time zone is left alone.

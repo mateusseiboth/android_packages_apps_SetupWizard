@@ -32,6 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessibilityNew
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Dock
@@ -83,6 +84,7 @@ private val HEROES: Map<PcPage, Hero> =
         PcPage.WELCOME to Hero(Icons.Outlined.Language, R.string.pc_welcome_title, R.string.pc_welcome_subtitle),
         PcPage.KEYBOARD to Hero(Icons.Outlined.Keyboard, R.string.pc_keyboard_title, R.string.pc_keyboard_subtitle),
         PcPage.NETWORK to Hero(Icons.Outlined.Wifi, R.string.pc_network_title, R.string.pc_network_subtitle),
+        PcPage.GOOGLE_APPS to Hero(Icons.Outlined.Apps, R.string.pc_google_title, R.string.pc_google_subtitle),
         PcPage.TIME to Hero(Icons.Outlined.Schedule, R.string.pc_time_title, R.string.pc_time_subtitle),
         PcPage.NAME to Hero(Icons.Outlined.Person, R.string.pc_name_title, R.string.pc_name_subtitle),
         PcPage.RESTORE to Hero(Icons.Outlined.Restore, R.string.pc_restore_title, R.string.pc_restore_subtitle),
@@ -104,6 +106,7 @@ private val PAGES: Map<PcPage, PageContent> =
         PcPage.WELCOME to page { vm, _ -> WelcomePage(vm) },
         PcPage.KEYBOARD to page { vm, _ -> KeyboardPage(vm) },
         PcPage.NETWORK to page { _, _ -> NetworkPage() },
+        PcPage.GOOGLE_APPS to page { vm, _ -> GoogleAppsPage(vm) },
         PcPage.TIME to page { vm, _ -> TimePage(vm) },
         PcPage.NAME to page { vm, activity -> NamePage(vm, activity) },
         PcPage.RESTORE to page { _, activity -> RestorePage(activity) },

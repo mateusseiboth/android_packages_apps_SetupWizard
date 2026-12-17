@@ -91,15 +91,19 @@
             </intent-filter>
         </activity>
 
-        <!-- LineageOS for PCs: the first-run setup, run by raw/pc_wizard_script.xml and, on the
-             Google apps edition, by raw/wizard_script.xml. The pc_phase extra says which pages. -->
+        <!-- LineageOS for PCs: the first-run setup, run by raw/pc_wizard_script.xml (first person)
+             and raw/pc_wizard_script_user.xml (people added later) and, on the Google apps edition,
+             by raw/wizard_script.xml and raw/wizard_script_user.xml. The pc_phase extra says which
+             pages. On the Google apps edition Google's setup, another package, starts it: it is
+             exported, and only to apps that may write secure settings, as Google's setup may. -->
         <activity
             android:name=".pc.PcSetupActivity"
             android:label="@string/activity_label_empty"
             android:theme="@style/Theme.PcSetup"
             android:configChanges="density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:immersive="true"
-            android:exported="false"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS"
             android:windowSoftInputMode="stateAlwaysHidden|adjustResize">
             <intent-filter>
                 <action android:name="org.lineageos.setupwizard.PC_SETUP" />

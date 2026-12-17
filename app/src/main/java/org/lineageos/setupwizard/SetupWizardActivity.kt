@@ -29,10 +29,12 @@ class SetupWizardActivity : AppCompatActivity() {
         SetupWizardUtils.enableGesturalNavigation(this)
         val scriptUri =
             when {
-                SetupWizardUtils.isOwner(this) -> ownerScriptUri()
+                SetupWizardUtils.isOwner(this) ->
+                    pcOrTv(R.string.pc_wizard_script_uri, R.string.lineage_wizard_script_uri)
                 SetupWizardUtils.isManagedProfile(this) ->
                     R.string.lineage_wizard_script_managed_profile_uri
-                else -> R.string.lineage_wizard_script_user_uri
+                else ->
+                    pcOrTv(R.string.pc_wizard_script_user_uri, R.string.lineage_wizard_script_user_uri)
             }
         val wizardBundle = Bundle().apply { putString(EXTRA_SCRIPT_URI, getString(scriptUri)) }
         val intent =
@@ -45,13 +47,10 @@ class SetupWizardActivity : AppCompatActivity() {
         finish()
     }
 
-    // The PC's first-run setup (raw/pc_wizard_script.xml); a TV keeps the classic script.
-    private fun ownerScriptUri(): Int =
-        if (SetupWizardUtils.hasLeanback(this)) {
-            R.string.lineage_wizard_script_uri
-        } else {
-            R.string.pc_wizard_script_uri
-        }
+    // The PC's first-run setup for the first person (raw/pc_wizard_script.xml) and for everyone added
+    // later (raw/pc_wizard_script_user.xml); a TV keeps the classic scripts. Added people used to get
+    // the classic user script, the LineageOS pages the PC setup replaced.
+    private fun pcOrTv(pc: Int, tv: Int): Int = if (SetupWizardUtils.hasLeanback(this)) tv else pc
 
     companion object {
         private const val TAG = "SetupWizardActivity"

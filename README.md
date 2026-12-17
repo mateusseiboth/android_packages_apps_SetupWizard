@@ -63,6 +63,15 @@ color as the Wallpaper & style preset), privacy (location and diagnostics, the s
 ready. The Taskbar page's previews are the ones of Settings (`pc_bar_preview_*`),
 copied as `pc_setup_bar_preview_*`.
 
+- **People added later** (Add user on the login screen, Settings > System > Users > Add user, a guest): both
+  paths create the user and switch to it, and its first start runs `SetupWizardActivity` like the first person's.
+  `SetupWizardUtils.isOwner` is false for them (the device is provisioned), so they get
+  `raw/pc_wizard_script_user.xml`: `pc_phase=user_pre` (language, accessibility, keyboard, name), biometrics, then
+  `pc_phase=user_post` (restore, screen lock, taskbar, appearance, privacy, Ready). Network, Google apps, time
+  zone and hardware clock and the device specific pages are device wide and stay with the first person. The
+  language is the person's own (Android keeps the system locales per user). On the Google apps edition Google's
+  user script (`raw/wizard_script_user.xml`) hands over to `pc_phase=gms_user`, the same pages in one piece.
+
 - **Google apps edition**: Google's setup runs first and is not changed; `raw/wizard_script.xml` hands over to
   `pc_phase=gms` (accessibility, keyboard, time, name, taskbar, appearance, privacy and Ready, without the pages
   Google already showed). The Ready page calls

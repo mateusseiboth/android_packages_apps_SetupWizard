@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<!--
+    LineageOS for PCs: the first-run setup of a person added after the first one, from the login
+    screen or Settings > Users, on the non-Google editions.
+
+    The same PC setup as raw/pc_wizard_script.xml, with only the pages that belong to the person:
+    user_pre (language, accessibility, keyboard, name), biometrics, then user_post (restore, screen
+    lock, taskbar, appearance, privacy, ready). Network, the Google apps add-on, time zone, hardware
+    clock and the device specific pages are settings of the whole device that the first person
+    already chose, so they are not here. Before this script, added people got
+    lineage_wizard_script_user.xml, the LineageOS pages the PC setup replaced.
+-->
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
+    wizard:firstAction="pc_setup_user_pre">
+
+    <WizardAction
+        id="pc_setup_user_pre"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.PC_SETUP;S.pc_phase=user_pre;end">
+        <result wizard:action="biometric_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="biometric_settings"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_BIOMETRIC_SETTINGS;end">
+        <result wizard:action="pc_setup_user_post" />
+    </WizardAction>
+
+    <WizardAction
+        id="pc_setup_user_post"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.PC_SETUP;S.pc_phase=user_post;end" />
+
+</WizardScript>

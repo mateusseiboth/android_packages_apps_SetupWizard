@@ -24,6 +24,13 @@ enum class PcPage(val isSkippable: Boolean, val hasTextInput: Boolean = false) {
 
 private val POST_PAGES = listOf(PcPage.TASKBAR, PcPage.APPEARANCE, PcPage.PRIVACY, PcPage.READY)
 
+// A person added after the first one (login screen or Settings > Users) sets up only their own
+// session. Network, the Google apps add-on, the time zone and the hardware clock belong to the
+// whole device, and the first person already chose them.
+private val USER_PRE_PAGES = listOf(PcPage.WELCOME, PcPage.ACCESSIBILITY, PcPage.KEYBOARD, PcPage.NAME)
+private val USER_POST_PAGES = listOf(PcPage.RESTORE, PcPage.SCREEN_LOCK) + POST_PAGES
+private val USER_TOTAL = USER_PRE_PAGES.size + USER_POST_PAGES.size
+
 /**
  * The part of the setup one activity run shows. The wizard script runs it in pieces so the
  * LineageOS pages that still matter on a PC (device specific, biometrics) can sit between them, and the
@@ -54,7 +61,12 @@ enum class PcPhase(val key: String, val pages: List<PcPage>, val offset: Int, va
         listOf(PcPage.ACCESSIBILITY, PcPage.KEYBOARD, PcPage.TIME, PcPage.NAME) + POST_PAGES,
         offset = 0,
         total = 8,
-    );
+    ),
+    // The two pieces of raw/pc_wizard_script_user.xml, with biometrics between them as for the first person.
+    USER_PRE("user_pre", USER_PRE_PAGES, offset = 0, total = USER_TOTAL),
+    USER_POST("user_post", USER_POST_PAGES, offset = USER_PRE_PAGES.size, total = USER_TOTAL),
+    // After Google's setup for an added person (raw/wizard_script_user.xml), which shows no language page.
+    GMS_USER("gms_user", USER_PRE_PAGES + USER_POST_PAGES, offset = 0, total = USER_TOTAL);
 
     companion object {
         const val EXTRA = "pc_phase"

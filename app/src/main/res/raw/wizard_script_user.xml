@@ -133,9 +133,15 @@
         wizard:script="android.resource://com.google.android.setupwizard/xml/wizard_script_user_account_flow">
         <result wizard:action="oem_post_setup" />
     </WizardAction>
+    <!-- LineageOS for PCs: an added person gets the PC setup's own pages after Google's network and
+         account pages, as the first person does in wizard_script.xml. Its Ready page sets the user up
+         (completeProvisioning, what LINEAGE_SETUP_COMPLETE did here) and the script goes on to
+         Google's exit. -->
     <WizardAction
         id="oem_post_setup"
-        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.LINEAGE_SETUP_COMPLETE;end" />
+        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.PC_SETUP;S.pc_phase=gms_user;end">
+        <result wizard:action="exit" />
+    </WizardAction>
     <WizardAction
         id="kid_post_setup"
         wizard:uri="intent:#Intent;package=com.google.android.setupwizard;action=com.google.android.setupwizard.KID_POST_SETUP;end" />

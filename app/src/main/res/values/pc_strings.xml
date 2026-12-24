@@ -42,6 +42,7 @@
     <string name="pc_google_subtitle">To use the Play Store and Google apps, install the Google apps add-on.</string>
     <string name="pc_google_install">Install</string>
     <string name="pc_google_offline">You can install it later in System updates &gt; Add-ons.</string>
+    <string name="pc_google_certification">Google certification depends on Google alone. To use Google apps, register this PC\'s device ID with Google: open Diagnostics, then Google certification, and follow the steps there.</string>
     <string name="pc_google_installed">The Google apps will be ready after the restart.</string>
     <string name="pc_google_error_offline">Connect to the internet to install, or install it later from System updates.</string>
     <string name="pc_google_error_no_room">There is not enough free space. Free up space and try later in System updates.</string>

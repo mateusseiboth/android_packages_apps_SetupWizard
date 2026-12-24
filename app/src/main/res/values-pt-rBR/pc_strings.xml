@@ -40,6 +40,7 @@
     <string name="pc_google_subtitle">Para usar a Play Store e os apps do Google, instale o add-on de apps do Google.</string>
     <string name="pc_google_install">Instalar</string>
     <string name="pc_google_offline">Você pode instalar depois em Atualizações do sistema &gt; Add-ons.</string>
+    <string name="pc_google_certification">A certificação do Google depende somente do Google. Para usar os apps do Google, registre o ID deste PC no Google: abra Diagnóstico, depois Certificação do Google, e siga os passos.</string>
     <string name="pc_google_installed">Os apps do Google ficarão prontos depois de reiniciar.</string>
     <string name="pc_google_error_offline">Conecte-se à internet para instalar, ou instale depois em Atualizações do sistema.</string>
     <string name="pc_google_error_no_room">Não há espaço livre suficiente. Libere espaço e tente depois em Atualizações do sistema.</string>

@@ -120,6 +120,7 @@ fun GoogleAppsPage(viewModel: PcSetupViewModel) {
         }
     val outcome = viewModel.googleAppsOutcome
     PageColumn {
+        PageNote(stringResource(R.string.pc_google_certification))
         if (outcome != GoogleAppsOutcome.INSTALLED) {
             Button(onClick = { startInstall(installer, viewModel) }, enabled = isOnline) {
                 Text(stringResource(R.string.pc_google_install))

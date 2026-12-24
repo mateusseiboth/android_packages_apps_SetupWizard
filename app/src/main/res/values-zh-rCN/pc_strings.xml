@@ -42,6 +42,7 @@
     <string name="pc_google_subtitle">如需使用 Play 商店和 Google 应用，请安装 Google 应用附加组件。</string>
     <string name="pc_google_install">安装</string>
     <string name="pc_google_offline">你也可以稍后在“系统更新”&gt;“附加组件”中安装。</string>
+    <string name="pc_google_certification">Google 认证仅由 Google 决定。要使用 Google 应用，请先向 Google 注册此电脑的设备 ID：打开“诊断”，再打开“Google 认证”，按提示操作。</string>
     <string name="pc_google_installed">重启后即可使用 Google 应用。</string>
     <string name="pc_google_error_offline">请连接互联网后再安装，或稍后在“系统更新”中安装。</string>
     <string name="pc_google_error_no_room">可用空间不足，请清理空间后稍后在“系统更新”中重试。</string>

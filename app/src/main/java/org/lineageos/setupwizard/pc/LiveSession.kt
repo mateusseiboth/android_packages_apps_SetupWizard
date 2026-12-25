@@ -63,7 +63,7 @@ object LiveSession {
         SetupWizardUtils.disableComponent(context, WizardManager::class.java)
     }
 
-    private fun showHome(context: Context) {
+    fun showHome(context: Context) {
         val home =
             Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_HOME)

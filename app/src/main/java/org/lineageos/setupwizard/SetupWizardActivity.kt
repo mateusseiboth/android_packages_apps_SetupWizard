@@ -11,6 +11,7 @@ import android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import org.lineageos.setupwizard.pc.LiveSession
 import org.lineageos.setupwizard.util.SetupWizardUtils
 import org.lineageos.setupwizard.wizardmanager.WizardManager
 
@@ -22,6 +23,14 @@ class SetupWizardActivity : AppCompatActivity() {
             Log.v(TAG, "onCreate savedInstanceState=$savedInstanceState")
         }
         if (SetupWizardUtils.hasLeanback(this) && SetupWizardUtils.hasGMS(this)) {
+            finish()
+            return
+        }
+        // The live session never shows the setup. The application already skipped it, but this home
+        // can still be the activity the system was starting: it must not bring the wizard back
+        // (the language page that closed by itself when a screen reader was turned on, #540).
+        if (LiveSession.skipSetup(this)) {
+            LiveSession.showHome(this)
             finish()
             return
         }

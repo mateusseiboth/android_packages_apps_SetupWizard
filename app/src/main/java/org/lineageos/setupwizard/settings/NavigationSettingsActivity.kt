@@ -26,7 +26,8 @@ import org.lineageos.setupwizard.util.updateCheckedIcons
 
 class NavigationSettingsActivity : BaseSetupWizardActivity() {
 
-    private var selection: String = NAV_BAR_MODE_GESTURAL_OVERLAY
+    // Three buttons unless the person picks gestures (a PC's default, config_navBarInteractionMode 0).
+    private var selection: String = NAV_BAR_MODE_3BUTTON_OVERLAY
 
     private lateinit var hideGesturalHint: MaterialSwitch
     private lateinit var hideGesturalHintCard: View

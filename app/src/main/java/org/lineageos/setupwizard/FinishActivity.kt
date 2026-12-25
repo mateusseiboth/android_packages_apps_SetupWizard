@@ -159,7 +159,8 @@ class FinishActivity : BaseSetupWizardActivity() {
         if (SetupWizardUtils.hasLeanback(this)) {
             return false
         }
-        val selected = SetupWizardApp.settingsBundle.getString(NAVIGATION_OPTION_KEY) ?: return true
+        // No choice made (a PC's setup has no navigation page): the three buttons stay.
+        val selected = SetupWizardApp.settingsBundle.getString(NAVIGATION_OPTION_KEY) ?: return false
         return selected == NAV_BAR_MODE_GESTURAL_OVERLAY
     }
 

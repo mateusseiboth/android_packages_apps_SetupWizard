@@ -35,7 +35,8 @@ class SetupWizardActivity : AppCompatActivity() {
             return
         }
         SetupWizardUtils.enableComponent(this, WizardManager::class.java)
-        SetupWizardUtils.enableGesturalNavigation(this)
+        // A PC keeps the three buttons (config_navBarInteractionMode 0) unless the person picks
+        // gestures: the setup no longer turns gestures on before asking.
         val scriptUri =
             when {
                 SetupWizardUtils.isOwner(this) ->
